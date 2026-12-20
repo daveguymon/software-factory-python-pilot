@@ -1,2 +1,3 @@
-# software-factory-python-pilot
-Python verification fixture for the software factory
+# Python software factory pilot
+
+Private fixture for milestone 4 GitHub verification.

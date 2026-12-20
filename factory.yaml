@@ -1,0 +1,38 @@
+schema_version: 1
+factory_version: "1.0.0"
+
+context:
+  - path: AGENTS.md
+    scope: "."
+    required: true
+  - path: src/AGENTS.md
+    scope: src
+    required: true
+  - path: docs/architecture.md
+    scope: "."
+    required: false
+
+setup:
+  - argv: [uv, sync, --locked]
+    cwd: "."
+    timeout_seconds: 300
+
+checks:
+  lint:
+    argv: [uv, run, --no-sync, ruff, check, "."]
+    cwd: "."
+    timeout_seconds: 120
+    stages: [pre_pr, pull_request]
+    blocking: true
+  test:
+    argv: [uv, run, --no-sync, pytest]
+    cwd: "."
+    timeout_seconds: 300
+    stages: [pre_pr, pull_request]
+    blocking: true
+  typecheck:
+    argv: [uv, run, --no-sync, mypy, src]
+    cwd: "."
+    timeout_seconds: 120
+    stages: [pre_pr, pull_request]
+    blocking: false

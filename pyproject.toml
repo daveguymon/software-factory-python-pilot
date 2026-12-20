@@ -1,0 +1,10 @@
+[project]
+name = "software-factory-python-pilot"
+version = "0.1.0"
+requires-python = ">=3.11"
+
+[dependency-groups]
+dev = ["mypy==1.18.2", "pytest==8.4.2", "ruff==0.13.2"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
